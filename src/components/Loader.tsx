@@ -1,5 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React from "react"
 import '../styles/components_Styles/Loader.scss';
 import LoaderGIF from "../assets/Loader.gif";
 export const Loader = () => {

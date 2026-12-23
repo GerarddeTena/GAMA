@@ -1,7 +1,7 @@
 import "../styles/components_Styles/Navbar.scss";
 import {Link} from "react-router-dom";
 import {useContext} from "react";
-import {AuthContext} from "../store/GENERAL_CONTEXT/AuthContext";
+import {AuthContext} from "../store/context/AuthContext";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React from "react";
 

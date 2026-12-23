@@ -1,6 +1,6 @@
 import {Link} from "react-router-dom";
 import '../../styles/views_Styles/Stathic/Characters/Human.scss';
-import {HUMAN} from "../../DATA/PLAYER_DESC.tsx";
+import {HUMAN} from "../../data/PLAYER_DESC";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React from "react";
 

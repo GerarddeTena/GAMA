@@ -1,10 +1,10 @@
 import {useEffect, useState} from 'react';
-import {useUser} from "../../DATA/customHooks.jsx";
+import {useUser} from "../../data/customHooks.jsx";
 import EditProfileForm from "./EditProfileForm.tsx";
 import Dragon from '../../assets/Page_Assets/Dragon_Hystheria.gif';
 import '../../styles/Profile/User_Profile.scss';
 // import {Context} from "../../store/GENERAL_CONTEXT/AppContext.jsx";
-import {getUsers} from "../../store/Http_calls/HTTP_User_Requests.jsx";
+import {getUsers} from "../../store/requests/HTTP_User_Requests.js";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React from 'react';
 export interface UserTypes {

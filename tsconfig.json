@@ -1,18 +1,9 @@
 {
   "compilerOptions": {
-    "jsx": "react",
-    "esModuleInterop": true,
-    "moduleResolution": "node",
-    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
     "module": "es2020",
-    "types": [
-      "node",
-      "vite/client"
-    ]
+    "types": ["node", "vite/client"],
+    "target": "esnext",
   },
-  "include": [
-    "src/**/*",
-    "declarations.d.ts",
-    "vite-env.d.ts"
-  ]
+  "include": ["src/**/*", "declarations.d.ts", "vite-env.d.ts"]
 }

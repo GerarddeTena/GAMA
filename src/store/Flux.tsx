@@ -1,98 +1,98 @@
-import {getPlayerRequests, deletePlayerRequests, setPlayerRequests} from "./Http_calls/HTTP_Player_Requests.jsx";
-import {getUsers, logInUserRequests, registerUserRequests} from "./Http_calls/HTTP_User_Requests.jsx";
-import {UserTypes} from '../views/Profile/User_Profile.tsx';
-import { UserType } from '../views/Profile/EditProfileForm.tsx';
+import {
+  getPlayerRequests,
+  deletePlayerRequests,
+  setPlayerRequests,
+} from "./requests/HTTP_Player_Requests";
+import {
+  getUsers,
+  logInUserRequests,
+  registerUserRequests,
+} from "./requests/HTTP_User_Requests";
+import { FluxTypes, StateOfComponentsProps, Store } from "./types/types";
+import { User, LogInCredentials} from "./types/api";
+import { isUser } from "./helpers/parsers";
 
-interface PlayerStats {
-    player_id: number;
-    name: string;
-    weight: number,
-    strength: number,
-    speed: number,
-    agility: number,
-    endurance: number,
-    type: [string, string, string],
-    score: number,
-    level: number,
-}
+const stateOfComponents = ({getTheStore, setStore}: StateOfComponentsProps): FluxTypes => {
 
-interface FluxTypes {
+  return {
     store: {
-        users: UserTypes [];
-        players: PlayerStats [];
+      users: [],
+      players: [],
     },
     actions: {
-        getUserDispatcher: ({id}: { id: string }) => Promise<void>;
-        loginUserDispatcher: (userData: UserType) => Promise<UserType | null>;
-        setPlayersDispatcher: (playerData: PlayerStats) => Promise<void>;
-        registerUserDispatcher: (userData: UserType) => Promise<UserType>;
-        deletePlayersDispatcher: (id: number) => Promise<void>;
-        getPlayersDispatcher: () => Promise<void>
-    }
+      registerUserDispatcher: async (userData) => {
+        try {
+          const newUser = await registerUserRequests(userData);
+          console.log("New user registered:", newUser);
+          if (!newUser) {
+            console.error("Registration failed: No response from server");
+            return null;
+          }
+          
+          const parsed: unknown = newUser;
+          if(!isUser(parsed)) {
+            console.error("Registration failed: Invalid user data received");
+            return null;
+          }
+          const newStoreUser: Store["users"][number] = {
+            ...parsed,
+            profilePic: null,
+            user_bio: "",
+            user_level: 0,
+          };
+          const store = getTheStore();
+          setStore({ ...store, users: [...store.users, newStoreUser] });
+          return newUser;
 
-}
-const stateOfComponents = ({getTheStore, setStore}): FluxTypes => {
-    return {
-        store: {
-            users: [],
-            players: [],
-        },
-        actions: {
-            // USER DISPATCHER:
-
-            registerUserDispatcher: async (userData: UserType): Promise<UserType> => {
-                try {
-                    const newUser = await registerUserRequests(userData)
-                    console.log(newUser);
-                    const store = getTheStore();
-                    setStore({...store, users: { ...store.users, register_user: newUser }});
-            
-                    // Return the new user data
-                    return newUser;
-                } catch (error) {
-                    console.error({'Error registering user': error});
-                }
-            },
-
-            loginUserDispatcher: async (userData: UserType): Promise<UserType | null> => {
-                try {
-                    const response = await logInUserRequests(userData);
-                    const token = response.token;
-                    if (!token) console.error('Login Failed');
-                    localStorage.setItem('token', token);
-                    return response;
-
-                } catch(error) {
-                    console.error({'Error logging in user': error});
-                    return null;
-                }
-            },
-
-            getUserDispatcher: async ({id}: {id: string}): Promise<void> => {
-                await getUsers({id});
-                const store = getTheStore();
-                const users = store.users.filter((user: { id: string; }) => user.id === id)
-                setStore({...store, users: users});
-            },
-
-            //PLAYER DISPATCHER:
-
-            getPlayersDispatcher: async (): Promise<void> => {
-                const players = await getPlayerRequests();
-                const store = getTheStore();
-                setStore({...store, players: players});
-            },
-            setPlayersDispatcher: async (playerData: PlayerStats): Promise<void> => {
-                await setPlayerRequests(playerData);
-            },
-            deletePlayersDispatcher: async (id: number): Promise<void> => {
-                await deletePlayerRequests(id);
-                const store = getTheStore();
-                const players = store.players.filter((player: { id: number; }) => player.id !== id);
-                setStore({...store, players: players});
-            }
+        } catch (error) {
+          console.error({ "Error registering user": error });
+          return null;
         }
-    }
-}
+          
+     },
+
+      loginUserDispatcher: async (userData: LogInCredentials) => {
+        try {
+          const response = await logInUserRequests(userData);
+          if (!response) {
+            throw new Error("Login failed: No response from server");
+          }
+          localStorage.setItem("token", response);
+          return response;
+        } catch (error) {
+          console.error({ "Error logging in user": error });
+          return null;
+        }
+      },
+
+      getUserDispatcher: async (id: number): Promise<void> => {
+        await getUsers(id);
+        const store = getTheStore();
+        const users = store.users.filter((user) => user.user_id !== id);
+        setStore({ ...store, users: users });
+      },
+
+      //PLAYER DISPATCHER:
+
+      getPlayersDispatcher: async () => {
+        const players = await getPlayerRequests();
+        const store = getTheStore();
+        setStore({ ...store, players: players });
+      },
+      setPlayersDispatcher: async (playerData) => {
+        await setPlayerRequests(playerData);
+      },
+      deletePlayersDispatcher: async (id: number) => {
+        await deletePlayerRequests(id);
+        const store = getTheStore();
+        const players = store.players.filter(
+          (player) => player.player_id !== id,
+        );
+        setStore({ ...store, players: players });
+      },
+    },
+  };
+};
 
 export default stateOfComponents;
+
