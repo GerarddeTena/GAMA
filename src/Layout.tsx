@@ -1,16 +1,16 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
-import ProjectSlogan from "./views/ProjectEslogan";
-import AboutUs from "./views/AboutUs";
+import ProjectSlogan from "@pages/ProjectEslogan";
+import AboutUs from "@pages/AboutUs";
 import Navbar from "./components/Navbar";
-import Human from "./views/Customization&Players/Human";
-import Cyborg from "./views/Customization&Players/Cyborg";
-import Reptile from "./views/Customization&Players/Reptile";
-import Signup from "./views/LogIn/SignUp.js";
+import Human from "@pages/player-customization/Human";
+import Cyborg from "@pages/player-customization/Cyborg";
+import Reptile from "@pages/player-customization/Reptile";
+import Signup from "@pages/authentication/SignUp";
 import InjectContext from './store/context/AppContext.js';
-import SignIn from "./views/LogIn/SignIn.js";
-import User_Profile from "./views/Profile/User_Profile";
-import PhaserConfig from "./phaser/game-config/PhaserConfig.jsx";
+import SignIn from "@pages/authentication/SignIn.js";
+import User_Profile from "@pages/profile/User_Profile";
+import PhaserConfig from "./phaser/game-config/PhaserConfig.js";
 import { AuthContext, AuthProvider } from "./store/context/AuthContext";
 import { useLoading } from "./store/context/LoadingContext";
 import { Loader } from "./components/Loader";
@@ -19,7 +19,6 @@ interface PrivateRouteTypes {
     component: React.ComponentType<unknown>;
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 const Layout = () => {
     const { loading } = useLoading();
     const [isVisible, setIsVisible] = useState(false);
@@ -83,5 +82,4 @@ const Layout = () => {
     )
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export default InjectContext(Layout);

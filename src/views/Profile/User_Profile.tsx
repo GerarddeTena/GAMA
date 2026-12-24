@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {useUser} from "../../data/customHooks.jsx";
+import {useUser} from "../../data/customHooks.js";
 import EditProfileForm from "./EditProfileForm.tsx";
 import Dragon from '../../assets/Page_Assets/Dragon_Hystheria.gif';
 import '../../styles/Profile/User_Profile.scss';
