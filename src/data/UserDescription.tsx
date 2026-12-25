@@ -6,8 +6,7 @@ import Gerard_Avatar from '../assets/Page_Assets/Gerard-export.png';
 import Adrian_Avatar from '../assets/Page_Assets/Adradrom.png';
 import Alejandro_Avatar from '../assets/Page_Assets/Alejandro-export.png';
 import Mauro_Avatar from '../assets/Page_Assets/MAu5.png'
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React, {ReactNode} from "react";
+import {ReactNode} from "react";
 
 interface CardDataTypes {
     name?: string;

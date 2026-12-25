@@ -1,14 +1,16 @@
 export class Loader {
+    scene;
     constructor(scene: Phaser.Scene) {
         this.scene = scene;
     }
 
-    loadImage(key, file) {
+    loadImage(key: string, file: string) {
         this.scene.load.image(key, `https://res.cloudinary.com/gamacloud/image/upload/f_auto,q_auto/${file}`);
     }
 }
 
 export class LoadSprites {
+    scene;
     constructor(scene: Phaser.Scene) {
         this.scene = scene;
     }
@@ -50,21 +52,23 @@ export class LoadSprites {
 }
 
 export class LoadAudio {
+    scene;
     constructor(scene: Phaser.Scene) {
         this.scene = scene;
     }
 
-    loadAudio(audio, file) {
+    loadAudio(audio: string, file: string) {
         this.scene.load.audio(`${audio}`, `../assets/${file}.mp3`);
     }
 }
 
 export class LoadKeyBoard {
+    scene;
     constructor(scene: Phaser.Scene) {
         this.scene = scene;
     }
 
-    loadKeyBoard(key, file, frameWidth, frameHeight) {
+    loadKeyBoard(key:string, file: string, frameWidth: number, frameHeight: number) {
         this.scene.load.spritesheet(key, `https://res.cloudinary.com/gamacloud/image/upload/f_auto,q_auto/${file}`, {
             frameWidth: frameWidth,
             frameHeight: frameHeight

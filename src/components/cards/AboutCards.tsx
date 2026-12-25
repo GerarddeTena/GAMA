@@ -1,4 +1,4 @@
-import {CARD_DATA} from "../../data/DEV_DESCRIPTION.js";
+import {CARD_DATA} from "../../data/UserDescription.js";
 const Cards = () => {
 
     return (

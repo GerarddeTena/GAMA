@@ -1,37 +1,26 @@
 import {useEffect, useState} from 'react';
-import {useUser} from "../../data/customHooks.js";
-import EditProfileForm from "./EditProfileForm.tsx";
-import Dragon from '../../assets/Page_Assets/Dragon_Hystheria.gif';
-import '../../styles/Profile/User_Profile.scss';
-// import {Context} from "../../store/GENERAL_CONTEXT/AppContext.jsx";
-import {getUsers} from "../../store/requests/HTTP_User_Requests.js";
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React from 'react';
-export interface UserTypes {
-    user_id: string;
-    user_name: string;
-    profilePic: string;
-    email: string;
-    bio: string;
-    level: number;
-}
-
+import {User, UserStats} from '@store/types/api'
+import {useUser} from "@data/customHooks";
+import EditProfileForm from "@pages/profile/EditProfileForm";
+import Dragon from '@assets/Page_Assets/Dragon_Hystheria.gif';
+import '@styles/Profile/User_Profile.scss';
+import {getUsers} from "@api/requests/user-requests";
 
 const UserProfile = () => {
-    //const {actions} = useContext(Context)
+ 
     const [userScore] = useUser('score', 0)
     const [isEditing, setIsEditing] = useState(false);
-    const [user, setUser] = useState<UserTypes>({
-        user_id: '',
+    const [user, setUser] = useState<Partial<UserStats>>({
+        user_id: 0,
         user_name: '',
+        user_email: '',
+        user_bio: '',
+        user_level: 0,
         profilePic: '',
-        email: '',
-        bio: '',
-        level: 0
     });
     const fetchUser = async () => {
-        const userID = localStorage.getItem('user_id');
-        const fetchedUser = await getUsers({id: userID});
+        const userID = Number(localStorage.getItem('user_id')) ?? 0;
+        const fetchedUser = await getUsers(userID);
         setUser(fetchedUser);
     }
     useEffect(() => {
@@ -51,7 +40,7 @@ const UserProfile = () => {
         setIsEditing(true);
     };
 
-    const handleSave = (updatedUser: UserTypes) => {
+    const handleSave = (updatedUser: Partial<UserStats>) => {
         setUser(updatedUser);
         setIsEditing(false);
     };
@@ -72,10 +61,10 @@ const UserProfile = () => {
             <section className='Profile_Body'>
                 <div className='User_Creds'>
                 <h2>{user.user_name}</h2>
-                    <p>{user.email}</p>
+                    <p>{user.user_email}</p>
                 </div>
                 <div className='User_Bio'>
-                    <p>{user.bio}</p>
+                    <p>{user.user_bio}</p>
                 </div>
             </section>
             <section className="Profile_Footer">

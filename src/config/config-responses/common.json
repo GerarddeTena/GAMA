@@ -1,0 +1,12 @@
+ {
+ "startup": {
+    "title": "No se ha podido iniciar la consola",
+    "loading": "Iniciando la consola…",
+    "retry": "Revisa la configuración o vuelve a intentarlo recargando la página.",
+    "authFailed": "No se ha podido completar la autenticación.",
+    "timeout": "La autenticación ha superado el tiempo de espera.",
+    "invalidMode": "VITE_AUTH_MODE debe ser entra o dev.",
+    "devUnavailable": "La autenticación de desarrollo no está disponible en producción.",
+    "missingVariables": "VITE_AUTH_MODE=entra requiere: {{variables}}"
+  }
+}

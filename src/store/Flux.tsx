@@ -2,12 +2,12 @@ import {
   getPlayerRequests,
   deletePlayerRequests,
   setPlayerRequests,
-} from "./requests/HTTP_Player_Requests";
+} from "@api/requests/player-requests";
 import {
   getUsers,
   logInUserRequests,
   registerUserRequests,
-} from "./requests/HTTP_User_Requests";
+} from "@api/requests/user-requests";
 import { FluxTypes, StateOfComponentsProps, Store } from "./types/types";
 import { User, LogInCredentials} from "./types/api";
 import { isUser } from "./helpers/parsers";
@@ -36,7 +36,7 @@ const stateOfComponents = ({getTheStore, setStore}: StateOfComponentsProps): Flu
           }
           const newStoreUser: Store["users"][number] = {
             ...parsed,
-            profilePic: null,
+            profilePic: undefined,
             user_bio: "",
             user_level: 0,
           };
@@ -57,7 +57,7 @@ const stateOfComponents = ({getTheStore, setStore}: StateOfComponentsProps): Flu
           if (!response) {
             throw new Error("Login failed: No response from server");
           }
-          localStorage.setItem("token", response);
+          localStorage.setItem("token", response.token);
           return response;
         } catch (error) {
           console.error({ "Error logging in user": error });

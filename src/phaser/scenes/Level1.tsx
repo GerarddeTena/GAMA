@@ -1,10 +1,10 @@
-import {LoadAudio, Loader, LoadSprites} from "../game-objects/Loader.js";
-import {Platforms} from "../game-objects/Platforms.js";
-import {Hans} from "../game-objects/npc/hans.js";
-import {Skeleton} from "../game-objects/npc/skeleton.js";
-import {Dragon} from "../game-objects/npc/dragon.js";
-import {followPlayer} from "../game-config/npc-logic.js";
-import {Base_Level} from "../game-config/Base_Level.jsx";
+import {LoadAudio, Loader, LoadSprites} from "@game-objects/Loader"
+import {Platforms} from "@game-objects/Platforms";
+import {Hans} from "@game-objects/npc/hans";
+import {Skeleton} from "@game-objects/npc/skeleton";
+import {Dragon} from "@game-objects/npc/dragon";
+import {followPlayer} from "@game-config/npc-logic";
+import {Base_Level} from "@game-config/base-level";
 
 export class Level1 extends Base_Level {
     constructor() {

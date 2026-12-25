@@ -1,4 +1,4 @@
-import {CARD_INFO} from "../../data/DEV_DESCRIPTION.js";
+import {CARD_INFO} from "../../data/UserDescription.js";
 import '../../styles/components_Styles/Cards/Info_Cards.scss';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React from "react";

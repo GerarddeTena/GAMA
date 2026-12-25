@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, FC } from 'react';
 
 interface LoadingContextType {
     loading: boolean;
@@ -19,7 +19,7 @@ interface LoadingProviderProps {
     children: ReactNode;
 }
 
-export const LoadingProvider: React.FC<LoadingProviderProps> = ({ children }) => {
+export const LoadingProvider: FC<LoadingProviderProps> = ({ children }) => {
     const [loading, setLoading] = useState<boolean>(false);
 
     return (

@@ -1,7 +1,6 @@
 import {Link} from "react-router-dom";
 import '@styles/views_Styles/Stathic/Characters/Human.scss';
-import {HUMAN} from "../../data/PLAYER_DESC";
-
+import {HUMAN} from "@data/PlayerDescription";
 
 const Human = () => {
 

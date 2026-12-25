@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import {Loader} from "../../components/Loader";
-import {ProfileImageProps} from "../../store/types/types";
+import {Loader} from "@components/Loader";
+import {ProfileImageProps} from "@store/types/types";
 
 const ProfileImage: React.FC<ProfileImageProps> = ({ onImageUploaded}) => {
     const [loading, setLoading] = useState(false);

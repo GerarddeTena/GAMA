@@ -1,6 +1,6 @@
 import {Link} from "react-router-dom";
-import '../../styles/views_Styles/Stathic/Characters/Reptile.scss';
-import {REPTILE} from "../../data/PLAYER_DESC";
+import '@styles/views_Styles/Stathic/Characters/Reptile.scss';
+import {REPTILE} from "@data/PlayerDescription";
 
 const Reptile = () => {
 

@@ -8,7 +8,7 @@ interface User {
 }
 
 interface UserStats extends User {
-  profilePic: string | null;
+  profilePic: string | undefined;
   user_bio: string;
   user_level: number;
 }

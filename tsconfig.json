@@ -13,6 +13,7 @@
       "@scenes/*": ["./src/phaser/scenes/*"],
       "@game-config/*": ["./src/phaser/game-config/*"],
       "@api/*": ["./src/api/*"],
+      "@data/*": ["./src/data/*"],
       "@store/*": ["./src/store/*"],
       "@components/*": ["./src/components/*"],
       "@pages/*": ["./src/pages/*"],

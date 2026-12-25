@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { useUser } from "../../data/customHooks";
-import EditProfileForm from "./EditProfileForm.js";
-import Dragon from "../../assets/Page_Assets/Dragon_Hystheria.gif";
-import "../../styles/Profile/User_Profile.scss";
+import { useUser } from "@data/customHooks";
+import { env } from "@/src/config/env";
+import EditProfileForm from "./EditProfileForm";
+import Dragon from "@assets/Page_Assets/Dragon_Hystheria.gif";
+import "@styles/Profile/User_Profile.scss";
 import { UserStats } from "@/src/store/types/api";
 
 
@@ -30,7 +31,7 @@ const UserProfile = () => {
         const fetchUser = async () => {
             try {
                 const token = localStorage.getItem("token");
-                const response = await fetch(`${API_URL}/users/${userID}`, {
+                const response = await fetch(`${env.apiBaseUrl}/users/${userID}`, {
                     signal: controller.signal,
                     headers: token ? { Authorization: `Bearer ${token}` } : undefined,
                 });

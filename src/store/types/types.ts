@@ -1,3 +1,4 @@
+import { Dispatch, SetStateAction } from "react";
 import { User, PlayerStats, UserStats, GetTokenRequests, GetUserDispatcher, RegisterUserDispatcher, SetPlayersDispatcher, JsonString, DeletePlayersDispatcher, GetPlayersDispatcher, LoginResponse } from "./api";
 
 type StorePlayers = PlayerStats;
@@ -28,15 +29,15 @@ interface FluxTypes {
 }
 
 
-interface EditProfileFormProps {
-  user: UserStats;
-  onSave: (user: UserStats) => void;
+interface EditProfileFormProps extends Partial<UserStats> {
+  user: Partial<UserStats>;
+  onSave: (user: Partial<UserStats>) => void;
   setUser?: (
-    value: ((prevState: UserStats) => UserStats) | UserStats,
-  ) => Promise<void>;
+    value: ((prevState: Partial<UserStats>) => Partial<UserStats>) | Partial<UserStats>,
+  ) => void;
 }
 
-type OnImageUploaded = (file: string | null) => void;
+type OnImageUploaded = (file: string | undefined) => void;
 
 interface ProfileImageProps {
   onImageUploaded: OnImageUploaded;

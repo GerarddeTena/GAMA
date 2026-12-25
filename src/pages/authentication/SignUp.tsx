@@ -1,9 +1,8 @@
-import { useContext, useState } from "react";
-import '../../styles/views_Styles/Signup.scss';
-import { Context, useAppContext } from "../../store/context/AppContext";
-import { AuthContext } from "../../store/context/AuthContext";
-import { FluxTypes } from "../../store/types/types";
-import { User } from "../../store/types/api";
+import { ChangeEvent, useContext, useState } from "react";
+import '@styles/views_Styles/Signup.scss';
+import {useAppContext } from "@store/context/AppContext";
+import { AuthContext } from "@store/context/AuthContext";
+import { User } from "@store/types/api";
 
 const Signup = () => {
     const { validToken } = useContext(AuthContext);
@@ -14,7 +13,7 @@ const Signup = () => {
     const [user_email, setMail] = useState('');
     const [error, setError] = useState('');
     const [user, setUser] = useState<User | null>(null);
-    const submitUser = async (e: React.FormEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement>) => {
+    const submitUser = async (e: ChangeEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         const userData: Pick<User, 'user_name' | 'user_password' | 'user_email'> = {
             user_name,

@@ -2,18 +2,18 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
 import ProjectSlogan from "@pages/ProjectEslogan";
 import AboutUs from "@pages/AboutUs";
-import Navbar from "./components/Navbar";
+import Navbar from "@components/Navbar";
 import Human from "@pages/player-customization/Human";
 import Cyborg from "@pages/player-customization/Cyborg";
 import Reptile from "@pages/player-customization/Reptile";
 import Signup from "@pages/authentication/SignUp";
-import InjectContext from './store/context/AppContext.js';
+import InjectContext from '@store/context/AppContext.js';
 import SignIn from "@pages/authentication/SignIn.js";
-import User_Profile from "@pages/profile/User_Profile";
-import PhaserConfig from "./phaser/game-config/PhaserConfig.js";
-import { AuthContext, AuthProvider } from "./store/context/AuthContext";
-import { useLoading } from "./store/context/LoadingContext";
-import { Loader } from "./components/Loader";
+import User_Profile from "@/src/pages/profile/UserProfile";
+import PhaserConfig from "@phaser/game-config/PhaserConfig.js";
+import { AuthContext, AuthProvider } from "@store/context/AuthContext";
+import { useLoading } from "@store/context/LoadingContext";
+import { Loader } from "@components/Loader";
 
 interface PrivateRouteTypes {
     component: React.ComponentType<unknown>;

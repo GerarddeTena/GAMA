@@ -1,4 +1,4 @@
-import React, {createContext, useState, useEffect, ComponentType} from 'react';
+import {createContext, useState, useEffect, ComponentType, ReactNode} from 'react';
 const serverURL = 'https://gama-oyb3.onrender.com/api';
 export const AuthContext = createContext({
     isAuthenticated: false,
@@ -6,7 +6,7 @@ export const AuthContext = createContext({
     logOut: () => {}
 });
 interface AuthProviderProps {
-    children: React.ReactNode;
+    children: ReactNode;
 }
 export const AuthProvider = ({ children }: AuthProviderProps) => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);

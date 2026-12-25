@@ -1,13 +1,13 @@
 import {useState} from 'react';
 import ProfileImage from "./ProfileImage";
-import '../../styles/Profile/EditProfileForm.scss';
-import {EditProfileFormProps, OnImageUploaded} from "../../store/types/types";
+import '@styles/Profile/EditProfileForm.scss';
+import {EditProfileFormProps, OnImageUploaded} from "@store/types/types";
 
 
 const EditProfileForm: React.FC<EditProfileFormProps> = ({user, onSave}) => {
     const [formData, setFormData] = useState(user);
 
-    const handleImageUploaded: OnImageUploaded = async (imageUrl: string | null) => {
+    const handleImageUploaded: OnImageUploaded = async (imageUrl: string | undefined) => {
         setFormData({...formData, profilePic: imageUrl})
     };
 

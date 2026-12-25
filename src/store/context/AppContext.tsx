@@ -1,6 +1,6 @@
 import { ComponentType, createContext, useContext, useRef, useState } from "react";
-import stateOfComponents from "../Flux.js";
-import { FluxTypes, Store } from "../types/types.js";
+import stateOfComponents from "@store/Flux";
+import { FluxTypes, Store } from "@store/types/types";
 
 export const Context = createContext<FluxTypes | null>(null);
 

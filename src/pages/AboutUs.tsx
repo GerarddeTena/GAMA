@@ -1,6 +1,6 @@
-import About_Cards from "../components/cards/AboutCards.js";
-import '../styles/views_Styles/Stathic/AboutUs.scss';
-import Info_Cards from "../components/cards/InfoCards.js";
+import About_Cards from "@components/cards/AboutCards.js";
+import '@styles/views_Styles/Stathic/AboutUs.scss';
+import Info_Cards from "@components/cards/InfoCards.js";
 
 const AboutUs = () => {
 

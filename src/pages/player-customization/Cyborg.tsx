@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
-import '../../styles/views_Styles/Stathic/Characters/Cyborg.scss';
-import { CYBORG } from "../../data/PLAYER_DESC";
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import React from "react";
+import '@styles/views_Styles/Stathic/Characters/Cyborg.scss';
+import { CYBORG } from "@data/PlayerDescription";
 
 const Cyborg = () => {
 

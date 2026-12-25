@@ -1,9 +1,9 @@
-import { FormEvent, useContext, useState } from "react";
-import { useAppContext } from "../../store/context/AppContext";
-import { AuthContext } from "../../store/context/AuthContext";
-import { Loader } from "../../components/Loader";
-import "../../styles/views_Styles/SignIn.scss";
-import { LogInCredentials } from "../../store/types/api";
+import { ChangeEvent, useContext, useState } from "react";
+import { useAppContext } from "@store/context/AppContext";
+import { AuthContext } from "@store/context/AuthContext";
+import { Loader } from "@components/Loader";
+import "@styles/views_Styles/SignIn.scss";
+import { LogInCredentials } from "@store/types/api";
 
 const SignIn = () => {
   const { validToken } = useContext(AuthContext);
@@ -14,7 +14,7 @@ const SignIn = () => {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const checkUser = async (e: FormEvent<HTMLFormElement>) => {
+  const checkUser = async (e: ChangeEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const userData: LogInCredentials = {
